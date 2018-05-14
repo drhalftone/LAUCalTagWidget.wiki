@@ -8,8 +8,18 @@ Now notice in the figure below that I'm holding my iPhone, which is displaying a
 
 ![](https://github.com/drhalftone/LAUCalTagWidget/blob/master/Images/LAUCalTagWidget01.tiff)
 
-The minimum box count parameter determines what minimum number of detected squares are necessary for us to derive a coordinate transformation from camera pixel row and column coordinate to caltag cartesian XY coordinates.  XY coordinates are in terms of checkerboard squares.  So the boundaries between checkerboards correspond to integer X or Y coordinates. Assuming the checkerboard squares are within the range of minimum and maximum region areas and that you've detected a sufficient number of squares, the widget will display the near-integer coordinates of X or Y as red lines as shown below.
+The minimum box count parameter determines what minimum number of detected squares are necessary for us to derive a coordinate transformation from camera pixel row and column coordinate to caltag cartesian XY coordinates.  XY coordinates are in terms of checkerboard squares.  So the boundaries between checkerboards correspond to integer X or Y coordinates. Assuming the checkerboard squares are within the range of minimum and maximum region areas and that you've detected a sufficient number of squares, the widget will display the near-integer coordinates of X or Y as red lines as shown below. Note how the software extrapolates XY coordinates for all camera pixels, even those outside the boundaries of the caltag grid.  The details of this transformation are in the code, but they correspond to a second-order polynomial transformation allowing for radial distortion in the camera lens.
 
 ![](https://github.com/drhalftone/LAUCalTagWidget/blob/master/Images/LAUCalTagWidget02.tiff)
 
-At this point, we are now ready to capture an image using the "OK" button.
+At this point, we are now ready to capture an image using the "OK" button.  Doing so, brings up the save to disk dialog, and allows you to save the XY coordinates to an RGB Tiff image where each pixel is stored in single-precision floating point values.  The red and green channels of this image hold the X and Y coordinates assigned to each pixel while the blue channel holds the binary image.  A quick way to look at the results is using Matlab with the following code:
+
+x = imread('Untitled1.tif');
+x(:,:,1:2) = x(:,:,1:2)-floor(x(:,:,1:2));
+imshow(x);
+
+which results in the following figure:
+
+![](https://github.com/drhalftone/LAUCalTagWidget/blob/master/Images/LAUCalTagWidget03.tiff)
+
+
