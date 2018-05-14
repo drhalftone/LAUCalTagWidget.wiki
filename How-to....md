@@ -1,1 +1,1 @@
-Welcome to the LAUCalTagWidget wiki!
+So you just downloaded, compiled, and launched the LAUCalTagWidget Qt project.  The first thing you will notice is that the widget accesses your webcam as the source for RGB video, and that this video is converted to luminance (L* = 0.2126 * r + 0.7152 * g + 0.0722 * b) and adaptively quantized to binary (0.0 and 1.0).
