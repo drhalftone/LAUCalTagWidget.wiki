@@ -8,7 +8,8 @@ Now notice in the figure below that I'm holding my iPhone, which is displaying a
 
 ![](https://github.com/drhalftone/LAUCalTagWidget/blob/master/Images/LAUCalTagWidget01.tiff)
 
-The minimum box count parameter determines what minimum number of detected squares are necessary for us to derive a coordinate transformation from camera pixel row and column coordinate to caltag cartesian XY coordinates.  XY coordinates are in terms of checkerboard squares.  So the boundaries between checkerboards correspond to integer X or Y coordinates.
+The minimum box count parameter determines what minimum number of detected squares are necessary for us to derive a coordinate transformation from camera pixel row and column coordinate to caltag cartesian XY coordinates.  XY coordinates are in terms of checkerboard squares.  So the boundaries between checkerboards correspond to integer X or Y coordinates. Assuming the checkerboard squares are within the range of minimum and maximum region areas and that you've detected a sufficient number of squares, the widget will display the near-integer coordinates of X or Y as red lines as shown below.
 
 ![](https://github.com/drhalftone/LAUCalTagWidget/blob/master/Images/LAUCalTagWidget02.tiff)
 
+At this point, we are now ready to capture an image using the "OK" button.
