@@ -18,3 +18,5 @@ You can now use this widget to process your incoming video using the following p
         LAUMemoryObject obj = p.grabImage();
         obj.save(QString());
     }
+
+In any case, the GPU texture is a floating point, RGBA texture and is processed in the exact same way regardless of the incoming video format.  So monochrome machine vision cameras will have their frame buffers copied to the red channel of the GPU texture.  This will then be converted to gray scale using the RGB to luminance transform.  The only impact this has on you is how to set the threshold offset used for binarizing the luminance image.
