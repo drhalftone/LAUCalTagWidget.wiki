@@ -4,7 +4,7 @@ I know what you're thinking, how do I use this without the webcam?  Well, I've a
 
     LAUCalTagWidget p;
     p.setFrameSize(640, 480);
-    p.setPixelFormat(QOpenGLTexture::RGBA);
+    p.setPixelFormat(QOpenGLTexture::RGB);
     p.setPixelType(QOpenGLTexture::UInt8);
     p.show();
 
