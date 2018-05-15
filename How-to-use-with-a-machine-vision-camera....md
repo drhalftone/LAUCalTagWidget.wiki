@@ -8,7 +8,7 @@ I know what you're thinking, how do I use this without the webcam?  Well, I've a
 
 The setFrameSize(int cols, int rows) method tells the widget to create a 2D texture on the GPU of size cols x rows.  The setPixelFormat(QOpenGLTexture::PixelFormat) is one of two arguments needed by the QOpenGLContext::setData() method to tell the GPU what the format of your incoming machine camera frame buffer is.  In this case, I am saying that my frame buffer is composed of red, green, and blue in chunky format.  The setPixelType(QOpenGLTexture::PixelType) method tells the widget is how the bits associated with each color component of each pixel is to be interpreted.  In this case, I am specifying 8-bit unsigned characters.  So each pixel is composed of 3 unsigned bytes or 24 bits per pixel.
 
-You can now use this widget to process your incoming video using the following:
+You can now use this widget to process your incoming video using the following pseudo-code:
 
     LAUMachineVisionCamera mvc;
     while (1) {
@@ -18,4 +18,3 @@ You can now use this widget to process your incoming video using the following:
         LAUMemoryObject obj = p.grabImage();
         obj.save(QString());
     }
-
