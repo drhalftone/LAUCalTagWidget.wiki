@@ -1,5 +1,7 @@
 I know what you're thinking, how do I use this without the webcam?  Well, I've added a new class just for you.  It's called the LAUCalTagWidget.  Just create the widget with the following code:
 
+    #include "laucaltagglwidget.h"
+
     LAUCalTagWidget p;
     p.setFrameSize(640, 480);
     p.setPixelFormat(QOpenGLTexture::RGBA);
