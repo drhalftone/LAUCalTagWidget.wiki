@@ -1,2 +1,3 @@
 So now that I am happy with LAUCalTag, what should I do for an encore?  Well, if you use this project, you probably noticed that the CalTag target needs to be facing the camera so that the checkerboard squares are approximately the same size.  So perhaps you would like to tilt the target away from the camera's line of sight.  If this is you, then you should be happy to know that I am hard at work at build a robust filter that detects the checkerboard pattern even in these circumstances.  At the moment, it seems to be working:
 
+![](https://github.com/drhalftone/LAUCalTagWidget/blob/master/Images/LAUCalTagWidget04.tiff)
